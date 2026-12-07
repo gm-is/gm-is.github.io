@@ -105,7 +105,8 @@
 </div>
 
 <script>
-const SALT_B64 = "XA8sWuE2JVmjHW+WOozB9g==";
+const SALT_B64 = "wUJcRyF9YWx0dCKF7E4p+A==";
+const CACHE_VER = encodeURIComponent(SALT_B64.slice(0, 10));
 const ITERATIONS = 250000;
 const PORTAL_KEY = "合利宝研究与商业化成果中文交付总览.html";
 const SS_KEY = "helipay_gmis_pass_v1";
@@ -137,7 +138,7 @@ async function deriveAesKey(passcode) {
 
 async function fetchAndDecrypt(encPath) {
   if (memCache.has(encPath)) return memCache.get(encPath);
-  const resp = await fetch(encPath, { cache: "force-cache" });
+  const resp = await fetch(encPath + "?v=" + CACHE_VER, { cache: "no-cache" });
   if (!resp.ok) throw new Error("文件加载失败: HTTP " + resp.status);
   const buf = new Uint8Array(await resp.arrayBuffer());
   const iv = buf.slice(0, 12);
