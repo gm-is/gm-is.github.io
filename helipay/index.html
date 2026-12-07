@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>合利宝研究与商业化交付中心 · 合作者加密访问</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; background:#0f172a; color:#f8fafc; font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",-apple-system,sans-serif; }
+  #gate {
+    min-height:100%; display:flex; align-items:center; justify-content:center; padding:24px;
+    background:radial-gradient(circle at 20% 20%, #1e3a5f 0%, #0f172a 60%);
+  }
+  .gate-card {
+    width:100%; max-width:430px; background:#ffffff; color:#0f172a;
+    border-radius:14px; padding:32px 30px; box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .badge {
+    display:inline-block; font-size:11px; font-weight:700; letter-spacing:.04em;
+    background:#ecfdf5; color:#047857; border:1px solid #a7f3d0;
+    padding:3px 9px; border-radius:999px; margin-bottom:12px;
+  }
+  .gate-card h1 { font-size:1.32rem; color:#1d3557; margin-bottom:6px; }
+  .gate-card p { font-size:13.2px; color:#475569; line-height:1.6; margin-bottom:18px; }
+  .field { display:flex; flex-direction:column; gap:8px; }
+  .field input {
+    width:100%; padding:11px 14px; border:1.5px solid #cbd5e1; border-radius:9px;
+    font-size:15px; outline:none; transition:border-color .15s;
+  }
+  .field input:focus { border-color:#1d3557; }
+  .btn {
+    width:100%; margin-top:12px; padding:11px 16px; border:none; border-radius:9px;
+    background:linear-gradient(135deg,#1d3557,#0f766e); color:#fff;
+    font-size:14.5px; font-weight:700; cursor:pointer;
+  }
+  .btn:disabled { opacity:.65; cursor:wait; }
+  .err { margin-top:10px; font-size:12.5px; color:#dc2626; min-height:18px; font-weight:600; }
+  .foot { margin-top:14px; font-size:11.5px; color:#64748b; border-top:1px solid #e2e8f0; padding-top:10px; }
+
+  #app { display:none; height:100%; flex-direction:column; background:#f1f5f9; color:#0f172a; }
+  .nav {
+    flex:0 0 auto; background:linear-gradient(135deg,#1d3557,#0f766e); color:#fff;
+    padding:9px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    box-shadow:0 2px 10px rgba(15,23,42,.18);
+  }
+  .nav-left { display:flex; align-items:center; gap:10px; min-width:0; }
+  .nav-btn {
+    background:rgba(255,255,255,.16); color:#fff; border:1px solid rgba(255,255,255,.3);
+    padding:5px 11px; border-radius:7px; font-size:12.5px; font-weight:700; cursor:pointer;
+    text-decoration:none; white-space:nowrap;
+  }
+  .nav-btn:hover { background:rgba(255,255,255,.28); }
+  .nav-title { font-size:13px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:52vw; }
+  .nav-right { display:flex; align-items:center; gap:7px; }
+  #stage { flex:1 1 auto; position:relative; overflow:hidden; background:#f1f5f9; }
+  #viewer { width:100%; height:100%; border:none; background:#fff; display:block; }
+  #imgWrap {
+    display:none; width:100%; height:100%; overflow:auto; padding:24px;
+    text-align:center; background:#0f172a;
+  }
+  #imgWrap img { max-width:100%; height:auto; border-radius:8px; background:#fff; box-shadow:0 12px 32px rgba(0,0,0,.45); }
+  #imgCap { color:#e2e8f0; font-size:13px; margin-bottom:14px; font-weight:600; }
+  #loading {
+    position:absolute; inset:0; background:rgba(241,245,249,.88);
+    display:none; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:#1d3557;
+  }
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="gate-card">
+    <div class="badge">AES-256-GCM 端到端加密保护</div>
+    <h1>合利宝研究与商业化成果交付中心</h1>
+    <p>本站点仅限研究合作者与授权高管访问。所有报告、建模页面、访谈手卡与图表均经浏览器端强加密保护，请输入访问口令解锁。</p>
+    <form id="loginForm" class="field">
+      <input id="pwd" type="password" placeholder="请输入访问口令 (Passcode)" autocomplete="current-password" required autofocus />
+      <button id="unlockBtn" class="btn" type="submit">验证口令并进入总览</button>
+    </form>
+    <div id="err" class="err"></div>
+    <div class="foot">提示：一次解锁在当前浏览器标签页内持续有效，点击全部超链接均可无缝跳转。</div>
+  </div>
+</div>
+
+<div id="app">
+  <div class="nav">
+    <div class="nav-left">
+      <button class="nav-btn" onclick="openDoc(PORTAL_KEY)">← 返回中文交付总览</button>
+      <button class="nav-btn" onclick="history.back()">后退</button>
+      <span id="navTitle" class="nav-title">中文交付总览</span>
+    </div>
+    <div class="nav-right">
+      <button class="nav-btn" id="printBtn" onclick="printCurrent()">打印 / 存PDF</button>
+      <button class="nav-btn" onclick="lockSite()">退出锁定</button>
+    </div>
+  </div>
+  <div id="stage">
+    <iframe id="viewer" sandbox="allow-scripts allow-same-origin allow-modals allow-downloads allow-popups"></iframe>
+    <div id="imgWrap">
+      <div id="imgCap"></div>
+      <img id="imgEl" alt="chart"/>
+    </div>
+    <div id="loading">正在解密加载内容...</div>
+  </div>
+</div>
+
+<script>
+const SALT_B64 = "fFK0Xg0iRgIov/XvIzMv5A==";
+const ITERATIONS = 250000;
+const PORTAL_KEY = "合利宝研究与商业化成果中文交付总览.html";
+const SS_KEY = "helipay_gmis_pass_v1";
+
+let cryptoKey = null;
+let manifest = null;
+const memCache = new Map();
+let currentBlobUrl = null;
+let currentMode = "html";
+
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function deriveAesKey(passcode) {
+  const enc = new TextEncoder();
+  const baseKey = await crypto.subtle.importKey("raw", enc.encode(passcode), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: b64ToBytes(SALT_B64), iterations: ITERATIONS, hash: "SHA-256" },
+    baseKey,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["decrypt"]
+  );
+}
+
+async function fetchAndDecrypt(encPath) {
+  if (memCache.has(encPath)) return memCache.get(encPath);
+  const resp = await fetch(encPath, { cache: "force-cache" });
+  if (!resp.ok) throw new Error("文件加载失败: HTTP " + resp.status);
+  const buf = new Uint8Array(await resp.arrayBuffer());
+  const iv = buf.slice(0, 12);
+  const ct = buf.slice(12);
+  const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, cryptoKey, ct);
+  const bytes = new Uint8Array(plain);
+  memCache.set(encPath, bytes);
+  return bytes;
+}
+
+function resolveKey(rawHref) {
+  let k = decodeURIComponent(String(rawHref || "")).split("#")[0].split("?")[0].replace(/^\.?\//, "");
+  if (!k || k === "index.html") return PORTAL_KEY;
+  if (manifest[k]) return k;
+  // Match by basename fallback
+  const base = k.split("/").pop();
+  for (const mk of Object.keys(manifest)) {
+    if (mk === base || mk.endsWith("/" + base)) return mk;
+  }
+  return null;
+}
+
+async function openDoc(rawHref, pushHash = true) {
+  const key = resolveKey(rawHref);
+  if (!key) {
+    alert("该链接为本地内部脚本/中间数据引用，未包含在在线阅览包中：" + rawHref);
+    return;
+  }
+  const entry = manifest[key];
+  const loading = document.getElementById("loading");
+  loading.style.display = "flex";
+  try {
+    const bytes = await fetchAndDecrypt("vault/" + entry.blob);
+    document.getElementById("navTitle").textContent = entry.label || key;
+    if (pushHash) {
+      const targetHash = "#" + encodeURIComponent(key);
+      if (window.location.hash !== targetHash) history.pushState({ key }, "", targetHash);
+    }
+    const viewer = document.getElementById("viewer");
+    const imgWrap = document.getElementById("imgWrap");
+    if (currentBlobUrl) { URL.revokeObjectURL(currentBlobUrl); currentBlobUrl = null; }
+
+    if (entry.kind === "image") {
+      currentMode = "image";
+      viewer.style.display = "none";
+      imgWrap.style.display = "block";
+      imgWrap.scrollTop = 0;
+      const blob = new Blob([bytes], { type: entry.mime });
+      currentBlobUrl = URL.createObjectURL(blob);
+      document.getElementById("imgEl").src = currentBlobUrl;
+      document.getElementById("imgCap").textContent = key + "（点击右键可另存高清原图）";
+      document.getElementById("printBtn").style.display = "none";
+    } else {
+      currentMode = "html";
+      imgWrap.style.display = "none";
+      viewer.style.display = "block";
+      document.getElementById("printBtn").style.display = "inline-block";
+      const htmlText = new TextDecoder("utf-8").decode(bytes);
+      viewer.srcdoc = htmlText;
+    }
+  } catch (err) {
+    alert("解密渲染出错：" + err.message);
+  } finally {
+    loading.style.display = "none";
+  }
+}
+
+function printCurrent() {
+  const viewer = document.getElementById("viewer");
+  if (currentMode === "html" && viewer.contentWindow) {
+    viewer.contentWindow.focus();
+    viewer.contentWindow.print();
+  }
+}
+
+function lockSite() {
+  sessionStorage.removeItem(SS_KEY);
+  cryptoKey = null;
+  manifest = null;
+  memCache.clear();
+  document.getElementById("app").style.display = "none";
+  document.getElementById("gate").style.display = "flex";
+  document.getElementById("pwd").value = "";
+  document.getElementById("pwd").focus();
+}
+
+async function tryUnlock(passcode, silent = false) {
+  const btn = document.getElementById("unlockBtn");
+  const errEl = document.getElementById("err");
+  btn.disabled = true;
+  errEl.textContent = "";
+  try {
+    cryptoKey = await deriveAesKey(passcode);
+    const manBytes = await fetchAndDecrypt("vault/manifest.enc");
+    manifest = JSON.parse(new TextDecoder("utf-8").decode(manBytes));
+    sessionStorage.setItem(SS_KEY, passcode);
+    document.getElementById("gate").style.display = "none";
+    document.getElementById("app").style.display = "flex";
+    const initial = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : PORTAL_KEY;
+    await openDoc(manifest[initial] ? initial : PORTAL_KEY, false);
+  } catch (e) {
+    cryptoKey = null;
+    if (!silent) errEl.textContent = "口令错误或网络异常，请重试。";
+    else sessionStorage.removeItem(SS_KEY);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  tryUnlock(document.getElementById("pwd").value.trim(), false);
+});
+
+window.addEventListener("message", function(e) {
+  if (e.data && e.data.type === "helipay-nav" && manifest) {
+    openDoc(e.data.href, true);
+  }
+});
+
+window.addEventListener("popstate", function() {
+  if (!manifest) return;
+  const target = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : PORTAL_KEY;
+  openDoc(manifest[target] ? target : PORTAL_KEY, false);
+});
+
+(function autoResume() {
+  const saved = sessionStorage.getItem(SS_KEY);
+  if (saved) tryUnlock(saved, true);
+})();
+</script>
+</body>
+</html>
