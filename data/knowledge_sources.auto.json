@@ -2797,6 +2797,34 @@
     "relates_to": []
   },
   {
+    "id": "how-do-we-know-if-writing-is-ai",
+    "title": "How Do We Know If Writing Is AI?",
+    "author": "Paul Goldsmith-Pinkham",
+    "date": "2026-09-10",
+    "type": "thread",
+    "tags": [
+      "research"
+    ],
+    "summary": "Auto-synced source from the AI econ timeline by Paul Goldsmith-Pinkham.",
+    "url": "https://velikov-mihail.github.io/ai-econ-wiki/summaries/ai-writing-detection-paulgp/",
+    "origin": "auto",
+    "relates_to": []
+  },
+  {
+    "id": "ai-in-journals-conferences-and-submissions",
+    "title": "AI in Journals, Conferences, and Submissions",
+    "author": "Paul Goldsmith-Pinkham",
+    "date": "2026-09-28",
+    "type": "thread",
+    "tags": [
+      "research"
+    ],
+    "summary": "Auto-synced source from the AI econ timeline by Paul Goldsmith-Pinkham.",
+    "url": "https://velikov-mihail.github.io/ai-econ-wiki/summaries/ai-journals-submissions/",
+    "origin": "auto",
+    "relates_to": []
+  },
+  {
     "id": "beyond-the-stochastic-beamer-parrot",
     "title": "Beyond the Stochastic Beamer Parrot",
     "author": "Claes Bäckman",
@@ -2851,6 +2879,204 @@
     ],
     "summary": "Auto-synced source from the AI econ timeline by Adrien Matray.",
     "url": "https://velikov-mihail.github.io/ai-econ-wiki/summaries/matray-ai-guide/",
+    "origin": "auto",
+    "relates_to": []
+  },
+  {
+    "id": "will-ai-replace-ras-and-tas-emory-lecture-slides",
+    "title": "Will AI Replace RAs and TAs? Emory Lecture Slides",
+    "author": "Paul Goldsmith-Pinkham",
+    "date": "2026-10-29",
+    "type": "thread",
+    "tags": [
+      "research"
+    ],
+    "summary": "Auto-synced source from the AI econ timeline by Paul Goldsmith-Pinkham.",
+    "url": "https://velikov-mihail.github.io/ai-econ-wiki/summaries/emory-ai-ras-slides/",
+    "origin": "auto",
+    "relates_to": []
+  },
+  {
+    "id": "jump-starting-ai-agents-a-practical-quick-start-for-economists",
+    "title": "Jump-Starting AI Agents: A Practical Quick Start for Economists",
+    "author": "Simon Martin",
+    "date": "2026-10-01",
+    "type": "thread",
+    "tags": [
+      "agents",
+      "economics"
+    ],
+    "summary": "Auto-synced source from the AI econ timeline by Simon Martin.",
+    "url": "https://velikov-mihail.github.io/ai-econ-wiki/summaries/jumpstart-ai-martin/",
+    "origin": "auto",
+    "relates_to": []
+  },
+  {
+    "id": "ai-in-finance-education-university-of-zurich",
+    "title": "AI in Finance Education, University of Zurich",
+    "author": "Kerry Back",
+    "date": "2026-11-04",
+    "type": "paper",
+    "tags": [
+      "finance"
+    ],
+    "summary": "Auto-synced source from the AI econ timeline by Kerry Back.",
+    "url": "https://velikov-mihail.github.io/ai-econ-wiki/summaries/back-ai-finance-zurich/",
+    "origin": "auto",
+    "relates_to": []
+  },
+  {
+    "id": "how-scientists-use-claude",
+    "title": "How Scientists Use Claude",
+    "author": "Anthropic",
+    "date": "2026-11-04",
+    "type": "thread",
+    "tags": [
+      "research"
+    ],
+    "summary": "Auto-synced source from the AI econ timeline by Anthropic.",
+    "url": "https://velikov-mihail.github.io/ai-econ-wiki/summaries/how-scientists-use-claude/",
+    "origin": "auto",
+    "relates_to": []
+  },
+  {
+    "id": "will-ai-replace-ras-professors-economists",
+    "title": "Will AI Replace RAs/Professors/Economists?",
+    "author": "Paul Goldsmith-Pinkham",
+    "date": "2026-11-04",
+    "type": "thread",
+    "tags": [
+      "economics"
+    ],
+    "summary": "Auto-synced source from the AI econ timeline by Paul Goldsmith-Pinkham.",
+    "url": "https://velikov-mihail.github.io/ai-econ-wiki/summaries/will-ai-replace-ras/",
+    "origin": "auto",
+    "relates_to": []
+  },
+  {
+    "id": "can-ai-out-research-my-phd-advisor-snyderbench",
+    "title": "Can AI Out-Research My PhD Advisor? SnyderBench",
+    "author": "Andy Hall",
+    "date": "2026-11-23",
+    "type": "paper",
+    "tags": [
+      "research"
+    ],
+    "summary": "Auto-synced source from the AI econ timeline by Andy Hall.",
+    "url": "https://velikov-mihail.github.io/ai-econ-wiki/summaries/snyderbench-hall/",
+    "origin": "auto",
+    "relates_to": []
+  },
+  {
+    "id": "can-a-computer-check-your-proof-lean-for-financial-economists",
+    "title": "Can a Computer Check Your Proof? Lean for Financial Economists",
+    "author": "Vincent Grégoire",
+    "date": "2026-11-01",
+    "type": "thread",
+    "tags": [
+      "economics",
+      "finance"
+    ],
+    "summary": "Auto-synced source from the AI econ timeline by Vincent Grégoire.",
+    "url": "https://velikov-mihail.github.io/ai-econ-wiki/summaries/lean-finance-gregoire/",
+    "origin": "auto",
+    "relates_to": []
+  },
+  {
+    "id": "unhobbling-agent-harnesses",
+    "title": "Unhobbling Agent Harnesses",
+    "author": "Lance Martin",
+    "date": "2026-12-08",
+    "type": "thread",
+    "tags": [
+      "agents"
+    ],
+    "summary": "Auto-synced source from the AI econ timeline by Lance Martin.",
+    "url": "https://velikov-mihail.github.io/ai-econ-wiki/summaries/unhobbling-agent-harnesses/",
+    "origin": "auto",
+    "relates_to": []
+  },
+  {
+    "id": "rethinking-claude-code-best-practices",
+    "title": "Rethinking Claude Code Best Practices",
+    "author": "Lydia Hallie",
+    "date": "2026-12-16",
+    "type": "thread",
+    "tags": [
+      "coding-agents"
+    ],
+    "summary": "Auto-synced source from the AI econ timeline by Lydia Hallie.",
+    "url": "https://velikov-mihail.github.io/ai-econ-wiki/summaries/rethinking-cc-best-practices/",
+    "origin": "auto",
+    "relates_to": []
+  },
+  {
+    "id": "ai-10x-acceleration-in-2027",
+    "title": "AI 10X Acceleration in 2027",
+    "author": "Elad Gil",
+    "date": "2026-12-17",
+    "type": "thread",
+    "tags": [
+      "research"
+    ],
+    "summary": "Auto-synced source from the AI econ timeline by Elad Gil.",
+    "url": "https://velikov-mihail.github.io/ai-econ-wiki/summaries/gil-ai-acceleration-2027/",
+    "origin": "auto",
+    "relates_to": []
+  },
+  {
+    "id": "skydive-driving-fable-5-2-blew-my-mind",
+    "title": "Skydive Driving Fable 5.2 Blew My Mind",
+    "author": "Scott Cunningham",
+    "date": "2026-12-18",
+    "type": "thread",
+    "tags": [
+      "research"
+    ],
+    "summary": "Auto-synced source from the AI econ timeline by Scott Cunningham.",
+    "url": "https://velikov-mihail.github.io/ai-econ-wiki/summaries/skydive-cunningham/",
+    "origin": "auto",
+    "relates_to": []
+  },
+  {
+    "id": "is-ai-showing-up-in-publications-in-economics",
+    "title": "Is AI Showing Up in Publications in Economics?",
+    "author": "Scott Cunningham",
+    "date": "2026-12-22",
+    "type": "paper",
+    "tags": [
+      "economics"
+    ],
+    "summary": "Auto-synced source from the AI econ timeline by Scott Cunningham.",
+    "url": "https://velikov-mihail.github.io/ai-econ-wiki/summaries/ai-publications-cunningham/",
+    "origin": "auto",
+    "relates_to": []
+  },
+  {
+    "id": "capabilities-replacement-and-power",
+    "title": "Capabilities, Replacement, and Power",
+    "author": "Benjamin Golub",
+    "date": "2026-12-22",
+    "type": "thread",
+    "tags": [
+      "research"
+    ],
+    "summary": "Auto-synced source from the AI econ timeline by Benjamin Golub.",
+    "url": "https://velikov-mihail.github.io/ai-econ-wiki/summaries/golub-capabilities-power/",
+    "origin": "auto",
+    "relates_to": []
+  },
+  {
+    "id": "published-ai-economics-papers-have-arrived",
+    "title": "Published AI Economics Papers Have Arrived",
+    "author": "Paul Goldsmith-Pinkham",
+    "date": "2026-12-22",
+    "type": "paper",
+    "tags": [
+      "economics"
+    ],
+    "summary": "Auto-synced source from the AI econ timeline by Paul Goldsmith-Pinkham.",
+    "url": "https://velikov-mihail.github.io/ai-econ-wiki/summaries/published-ai-papers-paulgp/",
     "origin": "auto",
     "relates_to": []
   }
